@@ -47,27 +47,27 @@ def get_min_substr(input_str) -> int:
 
     # Initial solution:
     # i is the array index of the final non "?" char
-    best_size = i + 1
+    worst_best_size = i + 1
 
     # Attempt solutions of smaller size
-    new_solution_size = best_size - 1
-    while new_solution_size >= letter_count:
+    new_solution_size = letter_count
+    while new_solution_size < worst_best_size:
         new_solution = {} # [index] = char
         bad_size = False
         for i, c in chr_index:
             # Get new array index of `c` for new_solution_size
-            new_i = ((i + 1) % new_solution_size) - 1
+            new_i = i % new_solution_size
             if new_i in new_solution and new_solution[new_i] != c:
                 bad_size = True
                 break
             new_solution[new_i] = c
 
         if not bad_size:
-            best_size = new_solution_size
+            return new_solution_size
 
-        new_solution_size -= 1
+        new_solution_size += 1
 
-    return best_size
+    return worst_best_size
 
 def main():
     print(get_min_substr(INPUT_1))
